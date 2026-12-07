@@ -1,0 +1,32 @@
+# Voice AI Village
+
+An interactive portfolio for Harshith C, an AI backend engineer who builds voice agents.
+
+Walk a small pixel village with Byte, a robot voice agent who has lost his chips. Each building is a project. Enter it, collect its chip, find the hidden things, and light the beacon at the end.
+
+**Live:** https://bytetrooper.github.io/voice-ai-village/
+
+## Controls
+- Desktop: arrow keys or A / D to walk, Space or W to jump, Enter to enter a building, Esc to close.
+- Mobile: on-screen arrows, jump and ENTER buttons, or tap the ground to walk there.
+- Sound is off by default (button in the top bar). Chiptune music and effects are generated in the browser.
+- 📷 saves a PNG of the current view. 🏆 shows achievements. Progress is saved in the browser.
+
+## What is inside
+- **Origin Hut**: who I am, career road.
+- **Voice Lab**: voice agents over PSTN/SIP, WebRTC and WhatsApp, including a lending collections voice pilot. Live pipeline and waveform.
+- **Latency Tower**: knowledge-base turn latency cut from 2.13s to 0.87s. Load test of 200 concurrent calls at p95 1.5s (mock model).
+- **Eval Arena**: multilingual tool-calling evals in Hindi, Telugu, Tamil and Kannada, plus a "Name that language" quiz.
+- **Open Source Dock**: [local-hindi-voice-bot](https://github.com/ByteTrooper/local-hindi-voice-bot).
+- **Arcade**: games and hobbies, plus a "Stop at 0.87s" reaction game.
+- 12 floating bits to collect, 17 achievements (some hidden), and a few secrets. Happy hunting.
+
+## Tech
+One static `index.html`. Canvas 2D for the world (parallax, animated characters, particles, jump physics), plain DOM for the scenes, Web Audio for sound, localStorage for progress. No build step, no dependencies. Hosted on GitHub Pages.
+
+## Note
+Load-test numbers labelled "(mock model)" come from simulated load tests, not a production model.
+
+## v4 additions
+- Hear Byte say hello in Hindi, Telugu, Tamil or Kannada (short prerecorded clips, generated once with Sarvam Bulbul; no API key on the page).
+- Landing and walking dust, a world edge sign, more tiny secrets and 3 new achievements.
