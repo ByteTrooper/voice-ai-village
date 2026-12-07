@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harshith C | Voice AI Village (preview)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;background:#1b1f3b;color:#f4f1e8;overflow-x:hidden}
+header{padding:22px 20px 6px;text-align:center}
+h1{margin:0;font-size:clamp(22px,5vw,38px);letter-spacing:.5px}
+header p{margin:6px auto 0;max-width:560px;color:#b9bde0;font-size:14px}
+.hint{font-size:12px;color:#ffd166;margin-top:8px}
+#world{position:relative;height:300px;margin:14px 0 0;overflow-x:auto;overflow-y:hidden;background:linear-gradient(#2b3270,#f0997a 78%);scroll-behavior:smooth}
+#map{position:relative;width:1500px;height:300px}
+.sun{position:absolute;left:1180px;top:40px;width:70px;height:70px;border-radius:50%;background:#ffd166;box-shadow:0 0 50px #ffd166}
+.ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:#2d6a4f;border-top:6px solid #52b788}
+.b{position:absolute;bottom:56px;width:130px;cursor:pointer;text-align:center;transition:transform .15s}
+.b:hover,.b.on{transform:translateY(-6px)}
+.b .body{height:var(--h);background:var(--c);border:3px solid #111;position:relative;box-shadow:inset -10px 0 0 rgba(0,0,0,.18)}
+.b .body:before{content:"";position:absolute;inset:14px 14px auto 14px;height:calc(var(--h) - 60px);background:repeating-linear-gradient(90deg,#ffe9a8 0 14px,transparent 14px 28px);opacity:.85;mask:repeating-linear-gradient(#000 0 14px,transparent 14px 28px)}
+.b .door{position:absolute;bottom:0;left:50%;width:26px;height:34px;margin-left:-13px;background:#111}
+.b .roof{height:0;border-left:68px solid transparent;border-right:68px solid transparent;border-bottom:26px solid #111;margin-left:-5px}
+.b span{display:block;margin-top:6px;font-size:11px;background:#111;padding:3px 4px}
+#hero{position:absolute;bottom:6px;left:20px;width:28px;height:44px;transition:left .8s linear;z-index:5}
+#hero i{position:absolute;display:block}
+#hero .h{left:4px;top:0;width:20px;height:18px;background:#f1c27d;border:2px solid #111}
+#hero .hair{left:2px;top:-4px;width:24px;height:8px;background:#222}
+#hero .t{left:2px;top:20px;width:24px;height:16px;background:#e63946;border:2px solid #111}
+#hero .l{left:6px;top:36px;width:16px;height:8px;background:#1d3557}
+#hero.walk{animation:bob .25s infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+#panel{max-width:760px;margin:18px auto 0;padding:0 16px 40px}
+.card{background:#262b55;border:3px solid #ffd166;padding:18px 20px}
+.card h2{margin:0 0 4px;font-size:20px;color:#ffd166}.card .tag{font-size:12px;color:#9ad1ff}
+.card p{line-height:1.55;margin:10px 0 0;font-size:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.stats b{background:#111;padding:6px 10px;font-size:12px;color:#7ee081}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 16px 0}
+nav button{font:inherit;font-size:12px;background:#111;color:#f4f1e8;border:2px solid #444;padding:7px 10px;cursor:pointer}
+nav button.on{border-color:#ffd166;color:#ffd166}
+a{color:#9ad1ff}
+footer{text-align:center;font-size:11px;color:#888cb5;padding-bottom:30px}
+</style></head><body>
+<header><h1>HARSHITH C ▸ VOICE AI VILLAGE</h1>
+<p>AI backend engineer. I build voice agents that ship. Walk around the village to see my work.</p>
+<div class="hint">Tap a building, use the buttons, or press ← →</div></header>
+<div id="world"><div id="map"><div class="sun"></div><div class="ground"></div><div id="hero" aria-hidden="true"><i class="hair"></i><i class="h"></i><i class="t"></i><i class="l"></i></div></div></div>
+<nav id="nav"></nav>
+<div id="panel"><div class="card" id="card"></div></div>
+<footer>Preview build. Not your live portfolio.</footer>
+<script>
+const S=[
+{n:"Home",c:"#6c5ce7",h:90,t:"Hi, I'm Harshith",tag:"AI backend engineer, Bengaluru",p:"I build chatbots and voicebots: voice agents over STT, LLM and TTS, with LangGraph and FastAPI. About 2.8 years of experience, a lot of it client-facing, with demos and deadlines.",s:["Voice agents","LangGraph","FastAPI"]},
+{n:"Voice Lab",c:"#e76f51",h:130,t:"Production voice agents",tag:"PSTN, SIP, WebRTC, WhatsApp",p:"Voice agents that take real calls across telephony, WebRTC and WhatsApp channels, including a lending collections voice pilot.",s:["PSTN/SIP","WebRTC","WhatsApp"]},
+{n:"Latency Tower",c:"#2a9d8f",h:190,t:"Making it fast",tag:"Performance",p:"Cut knowledge-base turn latency from 2.13s to 0.87s. Load tested 200 concurrent calls at p95 1.5s (mock model).",s:["2.13s → 0.87s","200 calls (mock model)","p95 1.5s (mock model)"]},
+{n:"Eval Arena",c:"#e9c46a",h:110,t:"Multilingual evals",tag:"Hindi, Telugu, Tamil, Kannada",p:"Tool-calling evaluations across four Indian languages, so agents behave the same whichever language the caller speaks.",s:["4 languages","Tool calling"]},
+{n:"Hindi Voice Bot",c:"#457b9d",h:150,t:"local-hindi-voice-bot",tag:"Open source on GitHub",p:"A local Hindi voice bot, public on GitHub as ByteTrooper/local-hindi-voice-bot.",s:["Hindi","Local","GitHub"],l:"https://github.com/ByteTrooper/local-hindi-voice-bot"},
+{n:"Arcade",c:"#9b5de5",h:100,t:"Pixel Vengeance + side projects",tag:"Beyond work",p:"I also make games, take photos, paint, play chess and badminton, and travel whenever I can.",s:["Games","Photography","Art","Chess"]}];
+const map=document.getElementById('map'),hero=document.getElementById('hero'),world=document.getElementById('world'),nav=document.getElementById('nav'),card=document.getElementById('card');
+let cur=0;const X=i=>70+i*240;
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='b';d.style.left=X(i)+'px';d.style.setProperty('--h',s.h+'px');d.style.setProperty('--c',s.c);
+d.innerHTML='<div class="roof"></div><div class="body"><div class="door"></div></div><span>'+s.n+'</span>';d.onclick=()=>go(i);map.appendChild(d);
+const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>go(i);nav.appendChild(b)});
+function show(i){const s=S[i];card.innerHTML='<div class="tag">'+s.tag+'</div><h2>'+s.t+'</h2><p>'+s.p+'</p><div class="stats">'+s.s.map(x=>'<b>'+x+'</b>').join('')+'</div>'+(s.l?'<p><a href="'+s.l+'" target="_blank" rel="noopener">View on GitHub ↗</a></p>':'');
+document.querySelectorAll('.b').forEach((e,j)=>e.classList.toggle('on',j==i));[...nav.children].forEach((e,j)=>e.classList.toggle('on',j==i))}
+function go(i){cur=i;hero.classList.add('walk');hero.style.left=(X(i)+50)+'px';world.scrollTo({left:X(i)-world.clientWidth/2+65,behavior:'smooth'});setTimeout(()=>{hero.classList.remove('walk');show(i)},500)}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(Math.min(S.length-1,cur+1));if(e.key=='ArrowLeft')go(Math.max(0,cur-1))});
+const st=+(location.hash.slice(1)||0);cur=st;hero.style.left=(X(st)+50)+"px";world.style.scrollBehavior="auto";world.scrollLeft=Math.max(0,X(st)-world.clientWidth/2+65);show(st);
+</script></body></html>
